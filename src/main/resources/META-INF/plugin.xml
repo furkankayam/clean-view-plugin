@@ -1,0 +1,79 @@
+<idea-plugin>
+    <id>io.github.furkankayam.clean-view</id>
+    <name>Clean View</name>
+    <vendor url="https://github.com/furkankayam">furkankayam</vendor>
+    <description><![CDATA[
+    <p><b>A distraction-free reading panel for the file you have open.</b></p>
+    <p>Clean View shows the current file, or any text you paste, in a plain panel: one font, one color, a white
+    background, and nothing else. No syntax colors, no squiggly underlines, no inlay hints, no gutter icons, no
+    indent guides, no sticky headers, no caret-line highlight. Just the text, large and even, so it is easy to read,
+    present or share a screen of.</p>
+    <h3>Features</h3>
+    <ul>
+      <li><b>Side panel or full screen:</b> read in the tool window, or fill the whole screen with one keystroke</li>
+      <li><b>Any source:</b> load the active editor's file, or paste text (for example console output)</li>
+      <li><b>Clean pages:</b> reads a page at a time &mdash; whole lines only, no line shown twice, the last page just the remainder</li>
+      <li><b>Plain and even:</b> a single text color on white, fixed line height, tabs shown as spaces</li>
+      <li><b>Clear font:</b> IBM Plex Mono, bundled with the plugin, so the text is easy to read and the same everywhere</li>
+      <li><b>Zoom and wide lines:</b> make the text larger or smaller, and scroll sideways so long lines fit in full screen</li>
+      <li><b>One size, remembered:</b> the size you pick is shared by the side panel and the full-screen view and kept between sessions</li>
+    </ul>
+    <h3>Getting started</h3>
+    <ol>
+      <li>Open the <b>Clean View</b> tool window on the right side of the IDE.</li>
+      <li>Click <b>Load active file</b>, or <b>Load from clipboard</b> for pasted text.</li>
+      <li>Press <code>Ctrl+Alt+Shift+Z</code> (or right-click &rarr; <b>Clean View: Toggle Full Screen</b>) for a full-screen, distraction-free view; <code>Esc</code> closes it.</li>
+    </ol>
+    <h3>Shortcuts</h3>
+    <ul>
+      <li><code>Ctrl+Alt+Shift+Z</code> &mdash; open or close the full-screen reader (also on the editor's right-click menu)</li>
+      <li><code>Ctrl+Alt+Shift+R</code> &mdash; open or close the side panel</li>
+      <li><code>Esc</code> &mdash; close the full-screen reader</li>
+      <li>While the view has focus: <code>PageUp</code> / <code>PageDown</code> page by page, <code>+</code> / <code>-</code> zoom and <code>0</code> to reset, arrow keys to scroll, <code>Ctrl</code>+wheel to zoom, <code>Shift</code>+wheel to scroll sideways</li>
+    </ul>
+    <h3>Screenshots</h3>
+    <p><img src="https://raw.githubusercontent.com/furkankayam/clean-view-plugin/main/docs/images/side-panel.png" alt="Clean View side panel" width="420"></p>
+    <p><img src="https://raw.githubusercontent.com/furkankayam/clean-view-plugin/main/docs/images/full-screen.png" alt="Clean View full screen" width="620"></p>
+    <p>Clean View only reads text that is already open in the IDE or on the clipboard. It sends nothing anywhere.</p>
+    ]]></description>
+    <change-notes><![CDATA[<ul>
+    <li>0.1.4: Reads a page at a time &mdash; a page is the whole lines that fit, the next page carries on from the line after (no line repeats), and the last page shows only what is left. <code>Ctrl+Alt+Shift+R</code> now opens and closes the side panel.</li>
+    <li>0.1.3: Full screen moved to <code>Ctrl+Alt+Shift+Z</code> (the old <code>Ctrl+Alt+Shift+V</code> clashed with the IDE's Paste Simple); it is also on the editor's right-click menu.</li>
+    <li>0.1.2: Bundles IBM Plex Mono, so the font is clear and the same everywhere; the font size is now shared by the side panel and the full-screen view and remembered between sessions; simpler shortcuts that do not clash with the IDE.</li>
+    <li>0.1.1: Zoom in and out (<code>+</code> / <code>-</code> / <code>0</code> or Ctrl+wheel) and scroll sideways (<code>&#8592;</code> / <code>&#8594;</code> or Shift+wheel), so long lines fit in full screen.</li>
+    <li>0.1.0: Initial release.</li>
+    </ul>]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Clean View" anchor="right"
+                    icon="/icons/toolWindow.svg"
+                    factoryClass="io.github.furkankayam.cleanview.CleanViewToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="CleanView.LoadActiveFile"
+                class="io.github.furkankayam.cleanview.LoadActiveFileAction"
+                text="Clean View: Toggle Side Panel"
+                description="Opens the panel on the active file, or hides it if it is already showing">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift R"/>
+        </action>
+        <action id="CleanView.LoadClipboard"
+                class="io.github.furkankayam.cleanview.LoadClipboardAction"
+                text="Clean View: Load From Clipboard"
+                description="Opens the panel, loads the clipboard text, scrolls to the top and focuses it">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action id="CleanView.ToggleFullScreen"
+                class="io.github.furkankayam.cleanview.ToggleFullScreenAction"
+                text="Clean View: Toggle Full Screen"
+                description="Opens or closes a full-screen clean reader of the active file">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt shift Z"/>
+        </action>
+    </actions>
+</idea-plugin>
